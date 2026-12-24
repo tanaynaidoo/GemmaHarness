@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gemmaharness"
+version = "0.5.0-beta.1"
+description = "Pure offline deterministic specialist coding harness (Python + SQLite + AST)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "GPL-3.0-or-later" }
+authors = [
+  { name = "Tanay D Naidoo", email = "lite-agent-labs@users.noreply.github.com" },
+]
+dependencies = []
+
+[project.scripts]
+gemmaharness = "bin.gharness_win:main"

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set +u
+export PYTHONPATH="$HOME/Gemini/harness/lib:$HOME/Gemini/harness/bin:${PYTHONPATH:-}"
+exec python3 -u "$HOME/Gemini/harness/bin/gharness.py" "$@"

@@ -1,0 +1,141 @@
+{
+  "exported_at": 1795325217.853776,
+  "count": 15,
+  "notes": [
+    {
+      "id": 1,
+      "topic": "architecture",
+      "title": "v1_adaptive_token_goal",
+      "body": "Harness v1 acts as an offline-first middleman with visible thinking steps, SQLite+FTS5 permanent memory, JSON editable config, compact API payloads, local hydration, and net token tracking before building v2.",
+      "tags": "v1,tokens,sqlite,architecture",
+      "source": "json_bridge",
+      "updated_at": 1795324472.5208783
+    },
+    {
+      "id": 2,
+      "topic": "storage",
+      "title": "sqlite_vs_json_split",
+      "body": "Use SQLite (WAL + FTS5) for working memory, long-term notes, observations, and AST code symbols; use JSON for human-editable settings and zero-token bidirectional export/import.",
+      "tags": "sqlite,json,memory,bridge",
+      "source": "json_bridge",
+      "updated_at": 1795324472.5605526
+    },
+    {
+      "id": 5,
+      "topic": "session_turns",
+      "title": "turn_1795322359_126",
+      "body": "Q: where is search_notes defined? -> A: Status is 'ok'. primary outcome: handled 'where is search_notes defined?'. details: ctx_used=0t.",
+      "tags": "v1,auto_note",
+      "source": "json_bridge",
+      "updated_at": 1795324472.5611377
+    },
+    {
+      "id": 6,
+      "topic": "session_turns",
+      "title": "turn_1795322359_5081",
+      "body": "Q: explain how sqlite fts5 saves tokens -> A: Status is 'ok'. primary outcome: handled 'explain how sqlite fts5 saves tokens'. details: ctx_used=36t.",
+      "tags": "v1,auto_note",
+      "source": "json_bridge",
+      "updated_at": 1795324472.5614076
+    },
+    {
+      "id": 7,
+      "topic": "session_turns",
+      "title": "turn_1795322361_6718",
+      "body": "Q: where is compact_input defined? -> A: Status is 'ok'. primary outcome: handled 'where is compact_input defined?'. details: ctx_used=0t.",
+      "tags": "v1,auto_note",
+      "source": "json_bridge",
+      "updated_at": 1795324472.561661
+    },
+    {
+      "id": 8,
+      "topic": "session_turns",
+      "title": "turn_1795322361_4702",
+      "body": "Q: check how sqlite fts5 and json settings work together -> A: Status is 'ok'. primary outcome: handled 'check how sqlite fts5 and json settings '. details: ctx_used=36t.",
+      "tags": "v1,auto_note",
+      "source": "json_bridge",
+      "updated_at": 1795324472.5619252
+    },
+    {
+      "id": 9,
+      "topic": "session_turns",
+      "title": "turn_1795322361_184",
+      "body": "Q: optimize memory and avoid wasting tokens on simple prompts -> A: Status is 'ok'. primary outcome: handled 'optimize memory and avoid wasting tokens'. details: ctx_used=36t.",
+      "tags": "v1,auto_note",
+      "source": "json_bridge",
+      "updated_at": 1795324472.5622463
+    },
+    {
+      "id": 17,
+      "topic": "session_turns",
+      "title": "turn_1795322674_2671",
+      "body": "Q: where is compact_input defined? -> A: Execution status is 'ok'. summary: handled 'where is compact_input defined?'. context/notes: ctx_used=0t.",
+      "tags": "v1,auto_note",
+      "source": "json_bridge",
+      "updated_at": 1795324472.5625253
+    },
+    {
+      "id": 18,
+      "topic": "session_turns",
+      "title": "turn_1795322907_6573",
+      "body": "Q: explain how sqlite fts5 saves tokens -> A: Execution status is 'ok'. summary: FTS5 normalizes tokens, stores unique ones in a lexicon, and uses compressed position lists to avoid redundant text.. details: Normalizes tokens,",
+      "tags": "v1,auto_note",
+      "source": "json_bridge",
+      "updated_at": 1795324472.5627766
+    },
+    {
+      "id": 19,
+      "topic": "session_turns",
+      "title": "turn_1795322908_7799",
+      "body": "Q: compare json settings vs sqlite memory -> A: Execution status is 'ok'. summary: handled 'compare json settings vs sqlite memory'. details: ctx_used=0t.",
+      "tags": "v1,auto_note",
+      "source": "json_bridge",
+      "updated_at": 1795324472.563397
+    },
+    {
+      "id": 20,
+      "topic": "session_turns",
+      "title": "turn_1795323123_8480",
+      "body": "Q: summarize harness v1 token saving strategy concisely -> A: Execution status is 'ok'. summary: Harness v1 saves tokens using offline-first local memory (SQLite+FTS5) for persistent context storage and reuse.. details: Local storage minimize",
+      "tags": "v1,auto_note",
+      "source": "json_bridge",
+      "updated_at": 1795324472.5641499
+    },
+    {
+      "id": 32,
+      "topic": "session_turns",
+      "title": "turn_1795324051_7120",
+      "body": "Q: optimize token efficiency on low ram linux | please optimize token efficiency on low ram linux -> A: Status is ok. handled 'optimize token efficiency on low ram lin'. ctx_used=36t.",
+      "tags": "v1,auto_note",
+      "source": "json_bridge",
+      "updated_at": 1795324472.564483
+    },
+    {
+      "id": 33,
+      "topic": "session_turns",
+      "title": "turn_1795324052_3753",
+      "body": "Q: where is safe_replace_snippet defined? -> A: Status is ok. handled 'where is safe_replace_snippet defined?'. ctx_used=0t.",
+      "tags": "v1,auto_note",
+      "source": "json_bridge",
+      "updated_at": 1795324472.5654175
+    },
+    {
+      "id": 34,
+      "topic": "session_turns",
+      "title": "turn_1795324061_4215",
+      "body": "Q: how can harness v1 prepare safely for building v2? -> A: Stabilize V1, ensure comprehensive testing, document its behavior, and plan V2 development carefully (Stabilize V1, test thoroughly, document behavior. Plan V2).",
+      "tags": "v1,auto_note",
+      "source": "json_bridge",
+      "updated_at": 1795324472.565691
+    },
+    {
+      "id": 49,
+      "topic": "session_turns",
+      "title": "turn_1795324740_8422",
+      "body": "Q: where is format_thinking_trace defined? -> A: Status is ok. handled 'where is format_thinking_trace defined?'. ctx_used=0t.",
+      "tags": "v1,auto_note",
+      "source": "think_memorize",
+      "updated_at": 1795324740.279869
+    }
+  ]
+}

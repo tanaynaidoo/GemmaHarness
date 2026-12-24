@@ -1,0 +1,31 @@
+{
+  "emergency_fallback": "$$batch",
+  "file_count": 18,
+  "files": {
+    "lib/ast_repairs.py": "f28c38566faf05dd770bf16f2834a42ecf081a0b6d94a7701fd6050038898443",
+    "lib/batch_impasse.py": "975dd20714f137cc84aefe0465d086f25f98cf6cd87965a504976ec9ce668a38",
+    "lib/batch_presets.py": "cd3596429ce4e2f2c6b66071912b09b42bdcd4c687b9ef82ee12a8c55252e0ef",
+    "lib/batch_render.py": "a14428605ffc3ea5803fa943405744a9358002760bba31682348eb4f6bbae420",
+    "lib/batch_stages.py": "5498da34a92f22b53e89bc9d99f0101b950ad24e43970e6e07a2750c22ad3d73",
+    "lib/cli_cycle_ext.py": "7d2df7ef5ec243c131af8097e4adfe570a14baaa73351e4206aca731424d9d58",
+    "lib/core_seal.py": "b3c92425e9d672bbb3788beb6ba2f529021f990046690d06ad4f05c0ea0d469d",
+    "lib/cycle_batch_ui.py": "93a45097c0b2e4deaea583194a65deba1da70399e1c0f86610238f6dd0820dcc",
+    "lib/cycle_planner.py": "915a832bb5534bb33684df4c3e690202dcdada2678f5ca610921b21ad84e574d",
+    "lib/cycle_session_store.py": "48d97d89bd739337119f557fc3422f2e1256a5082bbd81bdeff936c7f546cc5d",
+    "lib/cycle_spec.py": "d7f62a3997f80bfcaa1852055c17f9cd69caaabe5c90d941168ad026ef0c5a0a",
+    "lib/health_audit.py": "3c2216c77e1c47574329f9ead5dedbe175bcb2108d19de1cf597c2ddcebb89d4",
+    "lib/multi_cycle_driver.py": "56fe2935d066730b6a170373c4fb113dc89a1545b046721d4c5723381deb49d5",
+    "lib/reflection_store.py": "129a37ec03bf1f63b174fd88e463680af2ed0844979c3d86bab2054ad0954d16",
+    "lib/repl_cycle_ext.py": "74908ed84bd8dfde6627cc3a9df674c58a880eed01a43a3a0c48dbd1d8bdf495",
+    "lib/repo_scanners.py": "604a528d891c5821921bc1288d750dcf7e790be8a5a734b66b5e5276ae917158",
+    "tests/run_suite.py": "68664bac4cad02db665d27f1a587e573a63a6ddf4ef8b02fb912c971ec32f7a7",
+    "tests/test_batch_ui.py": "9816bcbad896dbc339f780a0fa9fb263388cca53cba74f9f61551891313f1cbf"
+  },
+  "frozen": true,
+  "g1_marker_sha12": "529fbeaf34b7",
+  "g1_sha12": "96011781ae67",
+  "next_system": "cycle_v2 (gemma_sqlite_llm_v1, independent p4_*)",
+  "sealed_at": "2026-12-19T12:28:48Z",
+  "system": "cycle_v1",
+  "version": "1.0.0"
+}

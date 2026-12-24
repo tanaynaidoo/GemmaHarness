@@ -1,0 +1,72 @@
+{
+  "engine_id": "gemma_sqlite_llm_v1",
+  "files": {
+    "lib/approval_queue.py": "771736c5db5d",
+    "lib/ast_scanner.py": "47f944f85a8d",
+    "lib/brain_bridge.py": "abaddec08f98",
+    "lib/brain_db.py": "48ae5df86701",
+    "lib/brain_ddl.py": "5d53d3f324a2",
+    "lib/brain_seeds.py": "116ae50c95f3",
+    "lib/coverage_planner.py": "234dc433def1",
+    "lib/cycle_engine.py": "c98067a507c8",
+    "lib/cycle_exec.py": "efc0338488e9",
+    "lib/cycle_runtime.py": "3e1d91aea766",
+    "lib/cycle_state.py": "f34efbc82d85",
+    "lib/dag.py": "659fd58d6de0",
+    "lib/diff_exec.py": "8d4c0f7bfbb9",
+    "lib/engine_config.py": "d81ac3cd14cd",
+    "lib/error_diagnoser.py": "52abadbd7b8a",
+    "lib/error_hints.py": "4ca9ae128d01",
+    "lib/error_seeds.py": "65b4104d2c4b",
+    "lib/error_sigs.py": "f89d9cdf650e",
+    "lib/feedback_loop.py": "4e7c6d002f43",
+    "lib/feedback_promote.py": "947af853d36a",
+    "lib/gap_analyzer.py": "67e6451e09e2",
+    "lib/grammar.py": "c462fafd3784",
+    "lib/kb_howtos.py": "88276fa0bff6",
+    "lib/kb_taxonomy.py": "6672c1eca017",
+    "lib/knowledge_kb.py": "abb39dacc61b",
+    "lib/nl_parser.py": "e95442197b3b",
+    "lib/payload_guard.py": "7d5cc61bff8e",
+    "lib/pipeline.py": "022dd5928ae0",
+    "lib/planner.py": "4ca7a30e0d39",
+    "lib/readiness_audit.py": "fd51e7d06056",
+    "lib/repl_engine_ext.py": "20065ac6eb26",
+    "lib/repo_graph.py": "8f9cb9fa18c0",
+    "lib/reports.py": "c9af7ee7a1bc",
+    "lib/self_model.py": "dfaa16f50439",
+    "lib/skill_recipes.py": "1a574862b184",
+    "lib/skill_registry.py": "58aecf45a29b",
+    "lib/skill_store.py": "9258d737645f",
+    "lib/stage.py": "5b697d647ee7",
+    "lib/suite_runner.py": "b68ab6600219",
+    "lib/test_coverage.py": "77f6cb65b6e6",
+    "lib/thinking_center.py": "69ce66ce905d",
+    "lib/tx_apply.py": "451b755a8773"
+  },
+  "locked_at": "2026-12-21T17:50:30.364058+00:00",
+  "metrics": {
+    "brain_health": 1.0,
+    "deductions": [
+      {
+        "amount": 0.1,
+        "axis": "repo_coverage",
+        "reason": "high_sev_gaps=2"
+      },
+      {
+        "amount": 0.065,
+        "axis": "repo_coverage",
+        "reason": "other_proposed_gaps=13"
+      }
+    ],
+    "false_pos_untested": 0,
+    "p4_module_count": 42,
+    "readiness_score": 1.0,
+    "repo_coverage": 0.835,
+    "sqlite_live_no_timeout": 0,
+    "tests_disk": 77,
+    "v1_seal": "18/18"
+  },
+  "phase": "phase4_cycle_v2",
+  "version": "2.0.0"
+}

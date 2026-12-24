@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Backups & temp files
+backups/
+*.bak
+*.tmp
+_last_run.log
+_p[0-9]*
+_c[0-9]*
+demo_tour_calc.py
+demo_tour_broken.py
+
+# Runtime state & local secrets
+.env
+state/*.sqlite
+state/reports/*.sqlite
+state/p4/*.sqlite
+state/p4/*.sqlite-*
+cache/
+chats/
+TokenHistory/
+
+# Legacy archives & local runtime DBs (excluded from Beta public repo)
+groupmanager_v05/
+scripts/
+sandbox/
+notes/
+group_cycle/
+data/*.sqlite
+db/*.sqlite
+*.sqlite
+*.sqlite3
+*.db
+
+# Runtime & local scratch dirs
+logs/
+observations/
+self_runs/
+memory/
+ui_drafts/
+instances/
+_b*.py
+_p5_*.py
+
+# Strict runtime & SQLite WAL/SHM exclusion
+state/
+data/
+*.sqlite*
+*.db*
+*.g12_*
+UI_FREEZE_HANDOVER.md
