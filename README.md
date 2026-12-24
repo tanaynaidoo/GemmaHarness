@@ -73,6 +73,7 @@ $$ $help
 - **[`$$` Batch IDE Manual](docs/BATCH_MANUAL.md)** — All 33 `$` directives, syntax rules, and safe scripting patterns.
 - **[Windows Setup Guide](docs/WINDOWS_GUIDE.md)** — Step-by-step Windows 10/11 setup (`gharness.cmd`, `gharness.ps1`, shims, troubleshooting).
 - **[Architecture](docs/ARCHITECTURE.md)** — Module layout and design overview.
+- **[Handover Document](docs/HANDOVER.md)** — Full Beta status, architecture map, CI notes, and Phase 6 roadmap.
 - **[Contributing](CONTRIBUTING.md)** — How to test, report bugs, and open focused pull requests.
 
 ---
