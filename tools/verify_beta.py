@@ -2,6 +2,7 @@
 """Non-interactive test harness for GemmaHarnessBeta (Linux/Windows/VM)."""
 import argparse, hashlib, io, json, os, re, shutil, sqlite3
 import subprocess, sys, tempfile, time
+from pathlib import Path
 
 def beta_root():
     env = os.environ.get("GHARNESS_HOME")
@@ -22,7 +23,7 @@ def check_cli_help(root):
             r = subprocess.run(
                 [sys.executable, "-u", fp, "--help"],
                 stdin=subprocess.DEVNULL, capture_output=True,
-                text=True, timeout=15, env=env, cwd=root,
+                text=True, encoding="utf-8", errors="replace", timeout=15, env=env, cwd=root,
             )
             ok = (r.returncode == 0 and "Traceback" not in (r.stdout + r.stderr))
             res.append((rel, ok, f"rc={r.returncode}"))
@@ -99,7 +100,7 @@ def check_demo_x2(root):
         r = subprocess.run(
             [sys.executable, "-c", code],
             stdin=subprocess.DEVNULL, capture_output=True,
-            text=True, timeout=30, env=env, cwd=td,
+            text=True, encoding="utf-8", errors="replace", timeout=30, env=env, cwd=td,
         )
         if r.returncode != 0:
             err = (r.stderr or r.stdout).strip().splitlines()[-1:] or [""]
@@ -140,7 +141,7 @@ def check_batch_pipe(root):
         r = subprocess.run(
             [sys.executable, "-c", code],
             stdin=subprocess.DEVNULL, capture_output=True,
-            text=True, timeout=20, env=env, cwd=td,
+            text=True, encoding="utf-8", errors="replace", timeout=20, env=env, cwd=td,
         )
         if r.returncode != 0:
             err = (r.stderr or r.stdout).strip().splitlines()[-1:] or [""]
@@ -164,7 +165,7 @@ def check_repl_eof(root):
         r = subprocess.run(
             [sys.executable, "-u", fp],
             input="/help\n/exit\n", capture_output=True,
-            text=True, timeout=15, env=env, cwd=td,
+            text=True, encoding="utf-8", errors="replace", timeout=15, env=env, cwd=td,
         )
         combo = r.stdout + r.stderr
         bad = ("Traceback" in combo) or ("termios.error" in combo)
@@ -181,7 +182,7 @@ def check_brain_ro(root):
     bp = os.path.join(root, "state", "p4", "brain.sqlite")
     if not os.path.exists(bp):
         return {"name": "brain_ro", "ok": True, "detail": "fresh clone (no local db)"}
-    con = sqlite3.connect(f"file:{bp}?mode=ro", uri=True)
+    con = sqlite3.connect(Path(bp).resolve().as_uri() + "?mode=ro", uri=True)
     try:
         tbls = [r[0] for r in con.execute(
             "SELECT name FROM sqlite_master WHERE type='table'").fetchall()]
@@ -248,19 +249,22 @@ def check_tests(root, full=False):
             r = subprocess.run(
                 ([sys.executable, os.path.join(tdir, fn)] if "TestCase" not in open(os.path.join(tdir, fn), encoding="utf-8", errors="ignore").read() else [sys.executable, "-m", "unittest", "discover", "-s", tdir, "-p", fn]),
                 stdin=subprocess.DEVNULL, capture_output=True,
-                text=True, timeout=15, env=env, cwd=root,
+                text=True, encoding="utf-8", errors="replace", timeout=15, env=env, cwd=root,
             )
             if r.returncode == 0:
                 passed += 1
             else:
                 failed += 1
-                bad_names.append(fn.replace("test_p4_", "").replace(".py", ""))
+                nm = fn.replace("test_p4_", "").replace(".py", "")
+                bad_names.append(nm)
+                err_ls = [x.strip() for x in (r.stderr + "\n" + r.stdout).splitlines() if x.strip()]
+                print(f"  [TEST_FAIL] {nm} rc={r.returncode}: {(err_ls[-1] if err_ls else '')[:120]}")
         except subprocess.TimeoutExpired:
             timed += 1
             bad_names.append(fn.replace("test_p4_", "").replace(".py", "") + ":TO")
     det = f"pass={passed} fail={failed} to={timed}"
     if bad_names:
-        det += " [" + ",".join(bad_names[:4]) + "]"
+        det += " [" + ",".join(bad_names[:6]) + "]"
     return {"name": "tests", "ok": (failed == 0 and timed == 0 and passed > 0), "detail": det}
 
 def main():
