@@ -1,0 +1,326 @@
+Welcome to GemmaHarness , built for developers by developers.                                                     
+1.>/demo
+█▀▀ █▀▀ █▄█ █▄█ ▄▀▄ █ █ ▄▀▄ █▀▄ █▀▄ █▀▀ █▀▀ █▀▀
+█ ▀ █▀  █ █ █ █ █▀█ █▀█ █▀█ █▀▄ █ █ █▀  ▀▀█ ▀▀█
+▀▀▀ ▀▀▀ ▀ ▀ ▀ ▀ ▀ ▀ ▀ ▀ ▀ ▀ ▀ ▀ ▀ ▀ ▀▀▀ ▀▀▀ ▀▀▀
+GemmaHarness unified interactive shell for API
+escalation, verified group runs, and the $$ Batch Runner
+& IDE.
+
+1.>/mode
+══ MODE ══
+Control how GemmaHarness balances live API escalation
+against local offline execution.
+╭───────────────────────────────────────────────────────╮
+│ Execution Mode Selector                               │
+├───────────────────────────────────────────────────────┤
+│ 1. [X] Loud mode   (API enabled, all API failures     │
+│ shown)                                                │
+│ 2. Silent mode (API enabled, failures suppressed)     │
+│ 3. Offline mode (API calls disabled; local harness    │
+│ active)                                               │
+├───────────────────────────────────────────────────────┤
+│ Select 1, 2 or 3                                      │
+╰───────────────────────────────────────────────────────╯
+1.>3
+[X] Offline mode activated, API calls disabled.
+
+1.>Hi, please create a group to investigate our
+GemmaHarness.
+• Checking group manager launcher & offline DB status
+• Mapping 4 read-only AST & KB verification stages
+Thinking Done. Current Action: Present group
+investigation plan and seek confirmation. (1.45s)
+══ Output ══
+What verification showed: Group manager launcher verified
+offline
+Proposed next action: Run Group 1 investigation (4
+read-only & AST checks)
+Confirmation for next actions: Awaiting 1 (approve) or 2
+(make changes)
+╭───────────────────────────────────────────────────────╮
+│ Group 1 Investigation Plan                            │
+├───────────────────────────────────────────────────────┤
+│ • Stage 1.1 : Inspect impasses & mode tables          │
+│ • Stage 1.2 : Inspect gharness input loop             │
+│ • Stage 1.3 : Verify KB & math determinism            │
+│ • Stage 1.4 : Run AST & py_compile gate               │
+├───────────────────────────────────────────────────────┤
+│ Do you approve? 1 to approve, 2 to make changes       │
+╰───────────────────────────────────────────────────────╯
+1.>1
+Proceeding with Group 1 UI creation and running now.
+══ GROUP 1 ══
+==============================================
++-[ 1.1 Inspect Impasses & Modes ]-[ PASS 0.17s ]
+| Mode tables and impasse hooks verified cleanly
+| 1.1_OK
++--------------------------------------------
+==============================================
++-[ 1.2 Inspect Gharness Loop ]-[ PASS 0.09s ]
+| REPL input loop & prompt guards healthy
+| 1.2_OK
++--------------------------------------------
+==============================================
++-[ 1.3 Verify Math & KB Rules ]-[ FAIL (rc=1) 0.33s ]
+| SyntaxError on line 1031: missing ':' in def
+| verify_rule(n)
++--------------------------------------------
+==============================================
++-[ 1.4 AST & Compile Gate ]-[ PASS 0.83s ]
+| All other modules compiled clean
+| 1.4_OK
++--------------------------------------------
+╭───────────────────────────────────────────────────────╮
+│ GEMMAHARNESS BATCH REPORT (p0_g1)                     │
+├───────────────────────────────────────────────────────┤
+│ Duration: 1.42s | Passed: 3/4                         │
+│ 1.1 | Inspect Impasses & Modes | PASS (0.17s)         │
+│ 1.2 | Inspect Gharness Loop    | PASS (0.09s)         │
+│ 1.3 | Verify Math & KB Rules   | FAIL rc=1 (0.33s)    │
+│ 1.4 | AST & Compile Gate       | PASS (0.83s)         │
+╰───────────────────────────────────────────────────────╯
+• Collecting stdout/stderr across Stages 1.1 to 1.4
+• Isolating SyntaxError in verify_rule(n) L1031
+Thinking Done. Current Action: Generate remediation
+proposal from Group 1 findings. (1.45s)
+What verification showed: Gharness loop & AST checks are
+healthy
+Comments and observations: SyntaxError on Stage 1.3 line
+1031
+Proposed next action: Inspect target before patching in
+Group 2
+Confirmation for next actions: Awaiting 1 (approve) or 2
+(make changes)
+╭───────────────────────────────────────────────────────╮
+│ Post-Group Report & Next Group 2                      │
+├───────────────────────────────────────────────────────┤
+│ • Stage 2.1 : Read AST around Stage 1.3 L1031         │
+│ • Stage 2.2 : Inspect dependent KB rule callers       │
+│ • Stage 2.3 : Stage read-only diff candidate          │
+│ • Stage 2.4 : Verify rollback & backup invariants     │
+├───────────────────────────────────────────────────────┤
+│ Do you approve? 1 to approve, 2 to make changes       │
+╰───────────────────────────────────────────────────────╯
+2.>2 Keep investigation read-only before patching.
+Thinking Done. Current Action: Revised Group 2 (p0_g2)
+approved and executing. (0.48s)
+══ GROUP 2 ══
+==============================================
++-[ 2.1 Read AST around L1031 ]-[ PASS 0.14s ]
+| Confirmed missing ':' on def verify_rule(n)
+| 2.1_OK
++--------------------------------------------
+==============================================
++-[ 2.2 Inspect KB Callers ]-[ PASS 0.19s ]
+| 3 downstream callers verified read-only
+| 2.2_OK
++--------------------------------------------
+==============================================
++-[ 2.3 Stage Diff Candidate ]-[ PASS 0.21s ]
+| 1-line patch candidate isolated safely
+| 2.3_OK
++--------------------------------------------
+==============================================
++-[ 2.4 Verify Rollback Invariant ]-[ PASS 0.28s ]
+| Snapshot & backup path verified
+| 2.4_OK
++--------------------------------------------
+╭───────────────────────────────────────────────────────╮
+│ GEMMAHARNESS BATCH REPORT (p0_g2)                     │
+├───────────────────────────────────────────────────────┤
+│ Duration: 0.82s | Passed: 4/4                         │
+│ 2.1-2.4 | Read-Only Diagnosis Complete | PASS (0.82s) │
+╰───────────────────────────────────────────────────────╯
+Group 2 complete.
+• Validating Group 2 diff candidate & backup invariant
+Thinking Done. Current Action: Auto-approving suggested
+Group 3 patch & verification cycle. (0.97s)
+Auto-Approval: Applying Group 2 diagnosis automatically
+in Group 3 (p0_g3).
+══ GROUP 3 ══
+==============================================
++-[ 3.1 Backup & Apply Fix ]-[ PASS 0.16s ]
+| Applied missing ':' fix on L1031 with backup
+| 3.1_OK
++--------------------------------------------
+==============================================
++-[ 3.2 Verify KB & Math ]-[ PASS 0.24s ]
+| All KB & math determinism checks GREEN
+| 3.2_OK
++--------------------------------------------
+==============================================
++-[ 3.3 Full AST & SQLite Gate ]-[ PASS 0.54s ]
+| 0 syntax errors, SQLite integrity OK
+| 3.3_OK
++--------------------------------------------
+╭───────────────────────────────────────────────────────╮
+│ FINAL RUN REPORT (Cycles 1-3 Complete)                │
+├───────────────────────────────────────────────────────┤
+│ Cycles Completed: 3 | Total Duration: 3.18s | Status: │
+│ ALL PASS                                              │
+├───────────────────────────────────────────────────────┤
+│ • Group 1 (p0_g1): Audited harness & isolated         │
+│ SyntaxError in Stage 1.3 (L1031).                     │
+│ • Group 2 (p0_g2): Executed user-revised read-only    │
+│ AST diagnosis (4/4 PASS).                             │
+│ • Group 3 (p0_g3): Auto-approved patch & verified     │
+│ full KB + AST gate (3/3 PASS).                        │
+├───────────────────────────────────────────────────────┤
+│ Summary: All requested checks and repairs             │
+│ accomplished cleanly.                                 │
+╰───────────────────────────────────────────────────────╯
+
+Now demonstrating a $$ batch paste run with script
+creation.
+1.>$create -c -r :demo_tour_calc.py [[import math
+print("DEMO_CALC=" + str(math.isqrt(1764)))]] $$ $grep
+"DEMO_CALC" :demo_tour_calc.py $$ $deps
+:demo_tour_calc.py
+• Parsing $$ batch stages & checking syntax
+Thinking Done. Current Action: Executing 3 batch
+stages... (0.35s)
+══ $$ Batch Run 28 (of the current session) ══
+1. [$create] demo_tour_calc.py saved (Python AST +
+py_compile OK)
+   ╭────────────────────────────────────────────────────╮
+   │ RUN demo_tour_calc.py                              │
+   ├────────────────────────────────────────────────────┤
+   │ DEMO_CALC=42                                       │
+   ├────────────────────────────────────────────────────┤
+   │ EXIT rc=0 dur=64ms lines=1                         │
+   ╰────────────────────────────────────────────────────╯
+2. [$grep] DEMO_CALC
+   ╭────────────────────────────────────────────────────╮
+   │ $GREP DEMO_CALC                                    │
+   ├────────────────────────────────────────────────────┤
+   │ demo_tour_calc.py:2: print("DEMO_CALC=" +          │
+   │ str(math.isqrt(1764)))                             │
+   ╰────────────────────────────────────────────────────╯
+3. [$deps] demo_tour_calc.py
+   ╭────────────────────────────────────────────────────╮
+   │ $DEPS demo_tour_calc.py                            │
+   ├────────────────────────────────────────────────────┤
+   │ Imports (1): math                                  │
+   ╰────────────────────────────────────────────────────╯
+Batch 28 complete: 3/3 steps OK (0.56s)
+2.>$$refactorcode :demo_tour_broken.py
+• Parsing Python AST of demo_tour_broken.py
+• Locating deterministic syntax fixes
+Thinking Done. Current Action: Found 2 deterministic
+fixes (0.91s)
+  What verification showed: 2 AST repairs prepared
+  --- demo_tour_broken.py (old)
+  +++ demo_tour_broken.py (fixed)
+  @@ -1,3 +1,3 @@
+  -def check_val(x)
+  -    if x = 1:
+  +def check_val(x):
+  +    if x == 1:
+           return x
+╭───────────────────────────────────────────────────────╮
+│ Refactor Plan for demo_tour_broken.py                 │
+├───────────────────────────────────────────────────────┤
+│ • L1: appended missing ':' on block header            │
+│ • L2: replaced '=' with '==' in condition             │
+├───────────────────────────────────────────────────────┤
+│ Do you approve? 1 to approve, 2 to make changes       │
+╰───────────────────────────────────────────────────────╯
+2.>1
+[$$refactorcode] Applied 2 fixes -> Python AST + compile OK (3 lines)                                             
+
+1.>/token
+══ TOKEN ══
+Inspect API token breakdowns, GemmaHarness parser
+savings, and manage TokenHistory logs.
+╭───────────────────────────────────────────────────────╮
+│ Token & Usage Menu                                    │
+├───────────────────────────────────────────────────────┤
+│ 1. All time (14,820 API tokens) (9,410 estimated      │
+│ saved tokens)                                         │
+│ 2. For today (53 daily API tokens) (90 estimated      │
+│ saved tokens)                                         │
+│ 3. For this session (0 session API tokens) (180       │
+│ estimated saved tokens)                               │
+│ 4. To manage or view Token History log (12.4 KB)      │
+├───────────────────────────────────────────────────────┤
+│ Press 1, 2, 3 or 4 (otherwise type a prompt or /      │
+│ command)                                              │
+╰───────────────────────────────────────────────────────╯
+1.>1
+╭───────────────────────────────────────────────────────╮
+│ API TOKEN USAGE BREAKDOWN (Mode: Normal)              │
+├───────────────────────────────────────────────────────┤
+│ Input Total              : 43                         │
+│ Input Words              : 34                         │
+│ Input Symbols and Spaces : 7                          │
+│ Input Numbers            : 2                          │
+├───────────────────────────────────────────────────────┤
+│ Output Total             : 10                         │
+│ Output Words             : 4                          │
+│ Output Symbols and Spaces: 6                          │
+│ Output Numbers           : 0                          │
+├───────────────────────────────────────────────────────┤
+│ Last Few Prompts and Breakdown of Token Saving        │
+│ Harness:                                              │
+│ 1. 26/11/2026 at 06:31                                │
+│ User Input: "Could you please teach me how to say     │
+│ hello world in python"                                │
+│ JSON Harness Parser Input: Could=true How=true "say   │
+│ hello world" python                                   │
+│ API JSON Output to Harness: Yes $$print"hello world"  │
+│ Output to User: Yes I can do that, the code in python │
+│ is: print("hello world").                             │
+│ Total API Input: 43 | Output: 10 | Total: 53          │
+│ Saved Input: 55 - 43 = 17 | Saved Output: 83 - 10 =   │
+│ 73 | Total Saved: 90                                  │
+├───────────────────────────────────────────────────────┤
+│ 2. 26/11/2026 at 06:34                                │
+│ User Input: "Verify KB rules and run AST check on     │
+│ Group 1"                                              │
+│ JSON Harness Parser Input: Verify=kb AST=true Group=1 │
+│ Output to User: Group 1 completed cleanly (local      │
+│ harness, 0 API tokens).                               │
+╰───────────────────────────────────────────────────────╯
+
+2.>/history
+══ HISTORY ══
+Review session turns, today's logs, or filter history by
+date and time window.
+╭───────────────────────────────────────────────────────╮
+│ History Views                                         │
+├───────────────────────────────────────────────────────┤
+│ 1. History of this session                            │
+│ 2. History of today                                   │
+│ 3. Print out history of certain dates or periods      │
+│ 4. View entire history on the terminal                │
+├───────────────────────────────────────────────────────┤
+│ Press 1 to view session, 2 for today, 3 for           │
+│ dates/periods or 4 for entire history                 │
+╰───────────────────────────────────────────────────────╯
+2.>1
+╭───────────────────────────────────────────────────────╮
+│ HISTORY / SESSION TURNS                               │
+├───────────────────────────────────────────────────────┤
+│ Prompt 1 — 26/11/2026 at 06:31                        │
+│ User: Hi                                              │
+│ API input from parser: Hi                             │
+│ API output: Say $greeting                             │
+│ Output: Hello, I am GemmaHarness, what would you like │
+│ to do today?                                          │
+├───────────────────────────────────────────────────────┤
+│ Prompt 2 — 26/11/2026 at 06:33                        │
+│ User: could you teach me how to say hello world in    │
+│ python                                                │
+│ Parser: Could=true How=true 'say hello world' python  │
+│ Output: print('hello world')                          │
+├───────────────────────────────────────────────────────┤
+│ Prompt 3 — 26/11/2026 at 06:35                        │
+│ User: $$refactorcode :demo_tour_broken.py             │
+│ Parser: AST_REPAIR target=demo_tour_broken.py fixes=2 │
+│ Output: Applied 2 fixes -> Python AST + compile OK (3 │
+│ lines)                                                │
+╰───────────────────────────────────────────────────────╯
+
+...demo complete
+1.>Paste your prompt here , or / for commands.
